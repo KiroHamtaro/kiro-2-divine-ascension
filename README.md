@@ -7,6 +7,10 @@ Independent source snapshot of the published Kiro 2 experimental edition.
 - The original Kiro 1 repositories and website are separate. Do not replace them with this edition.
 - This repository is a source backup, not the live hosting project. Site-specific hosting metadata is deliberately omitted. Browser game saves are not included.
 
+## Free hosting on GitHub Pages
+
+`docs/` is a copy of `dist/` so GitHub Pages can serve it. One-time setup: repo Settings → Pages → Build and deployment → Deploy from a branch → `main`, folder `/docs` → Save. The game then lives at https://kirohamtaro.github.io/kiro-2-divine-ascension/ and can be added to a phone's home screen. When `dist/` changes, copy it to `docs/` again.
+
 ## Run locally
 
 Serve the `dist/` directory with a static web server (for example, `python -m http.server 8000 --directory dist`) and open the resulting local URL.
