@@ -229,8 +229,13 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 <li><b>Evolution:</b> Grow through Sprout, Bloomed, Fruited and True Fruited. Defeat two and eight corresponding bosses for Aurelith and Dravoryn; Vaelzareth needs six of each. Memory trials unlock further power.</li>
 <li><b>Ascended Forms:</b> Unlock four original titles. On keeps forms active; Auto transforms when ready; Off uses manual buttons. Each temporary form lasts 40 s, recharging 60 s from activation.</li>
 <li><b>New Game+:</b> Keep levels, gear and bonuses. Odd-numbered NG+ reunites the party and continues Nyxara’s story; even-numbered NG+ retells the original journey. New Game starts fresh; deleting a completed file also resets unlocks.</li>
+<li><b>Divine Guard (big bosses only):</b> When a boss attack shows a red warning zone, the Divine Guard button lights up. Tap it just as the attack lands (G on keyboard). A <b>Perfect Guard</b> blocks the hit, gives 30 energy and opens a <b>Godbreaker</b> moment where the boss takes extra damage. After any guard there is a 3.5 s wait. If you mistime it, just move out of the red zone; dodging also gives a little energy.</li>
+<li><b>Divine Clash:</b> When the button says <b>CLASH</b> (energy 35% or more, during a boss's special attack), tap it to fight the attack head-on. Good timing, high damage and more energy make you win: big damage and the boss is stunned for 3 s. If you lose, the toast says "evade", so run out of the red zone.</li>
+<li><b>Energy and Limit Break:</b> The energy bar fills from guards and dodges. After you have beaten 3 different big bosses, the <b>Ascend</b> button appears in boss fights. At 60% energy, tap it (T on keyboard) for +25% boss damage for 10 s, then wait 24 s to use it again.</li>
+<li><b>Divine Evolution (Atlas):</b> Each different big boss and each hidden seal gives 2 mastery points. Open the <b>Atlas</b> during your adventure to spend points on each hero's upgrades, equip relics won from bosses, and find the 6 hidden realm seals (the Atlas shows a clue for the land you are in). You can reset points any time outside a boss fight.</li>
+<li><b>Divine Sanctuary:</b> From the main menu. The Arena lets you practise against the Guardian Angel, Demon Lord and Seneschal with a fixed build; win once to unlock a harder version. The Divine Circuit is 3 legends in a row. Arena fights never change your save.</li>
 <li><b>Ultimate Kiro:</b> Auto uses Balance Strike; Omni Slash is manual (6 s). Fivefold Dawn and Bow to Me are passive. Finish the final trials and Celebration Garden to unlock Party On: Transformed Kiro leads seven companions; Heart of the Balance switches only the leader.</li>
-</ul><p class="sn">Keyboard: WASD/arrows, Space (Zap), E (Thunder), R (Release), P (Pause).</p></details>
+</ul><p class="sn">Keyboard: WASD/arrows, Space (Zap), E (Thunder), R (Release), G (Divine Guard), T (Ascend), P (Pause).</p></details>
       <button class="go" id="setBack" style="margin-top:10px">Back</button>
     </div>
 </div>
@@ -8985,6 +8990,36 @@ function kgEnding(){flash=Math.max(flash,.6);dialog([
  if(n>=5)return[[WITNESS,"Back again. The room is still empty. I'm still telling the story.",WITNESS_GOLD],[WITNESS,"...So who, exactly, do you think is talking to you now?",WITNESS_GOLD]];
  return _ni(n)}}
 {const _sc=startCont;startCont=function(){const r=_sc.apply(this,arguments);try{if(F.kgDoor&&kgOn())setTimeout(()=>{if(!dlg&&state==='play')kgDoor()},1500)}catch(e){}return r}}
+
+/* DA_TUTOR_V1: first-time lessons for Kiro 2's divine combat, once per device. */
+const DAT_V='#fff6c8';
+function datSeen(k){try{return localStorage.getItem('kiro2Tut_'+k)==='1'}catch(e){return true}}
+function datMark(k){try{localStorage.setItem('kiro2Tut_'+k,'1')}catch(e){}}
+const DAT_LINES={
+ guard:[['A Voice','Little spark, wait. This one is stronger than the others. Watch the ground.',DAT_V],
+  ['A Voice','When its power gathers, the ground glows red. That is where the blow will fall.',DAT_V],
+  ['A Voice','Press Divine Guard at the very moment it strikes, and the blow will break against you. That is a Perfect Guard.',DAT_V],
+  ['A Voice','A Perfect Guard fills your energy and leaves the beast open. Strike it then, while it reels.',DAT_V],
+  ['Kiro','Kyu! (Wait for the red... then guard!)','#5fe6ff'],
+  ['A Voice','And if you miss the moment, do not stand and hope. Leave the red. Even dodging gathers a little energy.',DAT_V]],
+ clash:[['A Voice','There! The button now says CLASH. This attack is its strongest.',DAT_V],
+  ['A Voice','Spend your energy and meet it head-on. Strike well, strike on time, and its power will shatter.',DAT_V],
+  ['Kiro','Kyu... (And if I lose?)','#5fe6ff'],
+  ['A Voice','Then run, little spark. Losing a clash is no shame. Standing in the red after it is.',DAT_V]],
+ ascend:[['A Voice','Three great foes now live in your memory. Their strength is yours to borrow.',DAT_V],
+  ['A Voice','When your energy reaches sixty, press Ascend. For ten breaths you will strike far harder.',DAT_V],
+  ['Kiro','Kyu! (Save energy, then ascend!)','#5fe6ff']],
+ atlas:[['A Voice','You have earned mastery, little spark. Each great foe you defeat gives you two points.',DAT_V],
+  ['A Voice','Open the Atlas to spend them on your friends, to wear the relics you have won, and to see where hidden seals still sleep.',DAT_V],
+  ['A Voice','Every hidden seal you find gives two more. Look for the clue in the Atlas for the land you stand in.',DAT_V]]};
+function datTeach(k){if(datSeen(k)||dlg||state!=='play'||trans||cine)return false;datMark(k);dialog(DAT_LINES[k].map(l=>l.slice()));return true}
+{const old=hud;hud=function(dt){old(dt);try{
+ if(state!=='play'||dlg||trans||cine)return;const bs=bossList().find(daEligible);if(!bs)return;
+ const warn=daWarnings();if(!warn.length)return;
+ if(!datSeen('guard')){datTeach('guard');return}
+ if(DA.energy>=35&&warn.some(t=>t.daClash&&t.t<=.55&&daOverlap(t))&&datTeach('clash'))return;
+ if(daCanAscend()&&!daTrial&&datTeach('ascend'))return}catch(e){}}}
+{const old=bossDown;bossDown=function(e){const r=old.apply(this,arguments);try{if(e&&MASTERY_BOSSES[e.boss]&&deActive()&&!datSeen('atlas'))setTimeout(()=>{if(!datTeach('atlas')){const iv=setInterval(()=>{if(datSeen('atlas')||datTeach('atlas'))clearInterval(iv)},2000)}},1200)}catch(err){}return r}}
 }
 </script>
 </body>
