@@ -1,0 +1,4 @@
+# Kiro: Divine Ascension preview
+Keep this Site separate from the original Kiro GitHub repositories. Do not push changes to those repositories or replace their live links without explicit later instruction.
+Use existing game mechanics, art, approved names, dialogue, skill damage, cooldowns, transformations and saves as the authoritative baseline. Build additions as bounded, additive changes. Never declare deployment or testing successful without evidence.
+Run `node tests/reliability.test.cjs dist/index.html` and `node tests/divine.test.cjs dist/index.html` on every change. The latter exercises the actual game scripts in an instrumented VM with mock DOM/canvas, not a real browser. Run `python tests/gameplay.py dist/index.html` in an environment with working Chromium for broader real browser regression. Test iPhone Safari and standalone mode separately.
