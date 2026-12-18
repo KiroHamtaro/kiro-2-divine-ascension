@@ -231,7 +231,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 <li><b>New Game+:</b> Keep levels, gear and bonuses. Odd-numbered NG+ reunites the party and continues Nyxara’s story; even-numbered NG+ retells the original journey. New Game starts fresh; deleting a completed file also resets unlocks.</li>
 <li><b>Divine Guard (big bosses only):</b> When a boss attack shows a red warning zone, the Divine Guard button lights up. Tap it just as the attack lands (G on keyboard). A <b>Perfect Guard</b> blocks the hit, gives 30 energy and opens a <b>Godbreaker</b> moment where the boss takes extra damage. After any guard there is a 3.5 s wait. If you mistime it, just move out of the red zone; dodging also gives a little energy.</li>
 <li><b>Divine Clash:</b> When the button says <b>CLASH</b> (energy 35% or more, during a boss's special attack), tap it to fight the attack head-on. Good timing, high damage and more energy make you win: big damage and the boss is stunned for 3 s. If you lose, the toast says "evade", so run out of the red zone.</li>
-<li><b>Energy and Limit Break:</b> The energy bar fills from guards and dodges. After you have beaten 3 different big bosses, the <b>Ascend</b> button appears in boss fights. At 60% energy, tap it (T on keyboard) for +25% boss damage for 10 s, then wait 24 s to use it again.</li>
+<li><b>Energy and Limit Break:</b> The energy bar fills from guards and dodges. After you have beaten 3 different big bosses, the <b>Ascend</b> button appears in boss fights. At 60% energy, tap it (T on keyboard) for +60% boss damage for 10 s. While ascended, Divine Guard recharges in 2 s instead of 3.5 s. Then wait 24 s to use it again. (In the arena, Ascend is always available and gives 2× power for 10 s.)</li>
 <li><b>Divine Evolution (Atlas):</b> Each different big boss and each hidden seal gives 2 mastery points. Open the <b>Atlas</b> during your adventure to spend points on each hero's upgrades, equip relics won from bosses, and find the 6 hidden realm seals (the Atlas shows a clue for the land you are in). You can reset points any time outside a boss fight.</li>
 <li><b>Divine Sanctuary:</b> From the main menu. The Arena lets you practise against the Guardian Angel, Demon Lord and Seneschal with a fixed build; win once to unlock a harder version. The Divine Circuit is 3 legends in a row. Arena fights never change your save.</li>
 <li><b>Ultimate Kiro:</b> Auto uses Balance Strike; Omni Slash is manual (6 s). Fivefold Dawn and Bow to Me are passive. Finish the final trials and Celebration Garden to unlock Party On: Transformed Kiro leads seven companions; Heart of the Balance switches only the leader.</li>
@@ -8707,7 +8707,7 @@ function daGuard(){
  if(state!=='play'||dlg||trans||cine||time<DA.readyAt)return false;
  const warns=daWarnings();if(!warns.length)return false;
  const target=warns.filter(t=>t.daClash&&t.t<=.55&&daOverlap(t)).sort((a,b)=>a.t-b.t)[0];
- DA.readyAt=time+3.5;DA.guardUntil=time+.42;DA.guardAward=false;DA.guardBoss=null;
+ DA.readyAt=time+(DA.ascUntil>time?2:3.5);DA.guardUntil=time+.42;DA.guardAward=false;DA.guardBoss=null;
  if(target&&DA.energy>=35){
    const boss=target.src,power=clamp(80*(pDmg()/Math.max(1,boss.daReference||pDmg())),35,100),timing=clamp(100*(1-Math.abs(target.t-.16)/.45),0,100),energy=DA.energy;
    daEnergy(-35);target.daResolved=true;DA.guardBoss=boss;DA.guardAward=true;
@@ -8730,7 +8730,7 @@ function daResolve(t,hit){
  if(!hit&&time-(b.daLastEvade??-999)>1.2&&d2(P,b)<(850**2)){b.daLastEvade=time;DA.evades++;daCampaignRecord('evades');daEnergy(7)}
  return hit
 }
-function daAscend(){if(!daCanAscend()||!bossList().some(daEligible)||state!=='play'||dlg||trans||cine||DA.energy<60||time<DA.ascReadyAt||DA.ascUntil>time)return;daEnergy(-60);DA.ascUntil=time+(daTrial?12:10);DA.ascReadyAt=time+24;if(!daTrial)daCampaignRecord('ascensions');pwUp(P,'LIMIT BREAK');burst(P.x,P.y,'#fff1aa',35);toast(daTrial?'Trial Ascension • 2.5× power for 12 seconds':'Divine Limit Break • +25% boss damage for 10 seconds','#ffe7a0')}
+function daAscend(){if(!daCanAscend()||!bossList().some(daEligible)||state!=='play'||dlg||trans||cine||DA.energy<60||time<DA.ascReadyAt||DA.ascUntil>time)return;daEnergy(-60);DA.ascUntil=time+10;DA.ascReadyAt=time+24;if(!daTrial)daCampaignRecord('ascensions');pwUp(P,'LIMIT BREAK');burst(P.x,P.y,'#fff1aa',35);toast(daTrial?'Trial Ascension • 2× power for 10 seconds':'Divine Limit Break • +60% boss damage for 10 seconds · faster Divine Guard','#ffe7a0')}
 function daTick(dt){
  if(state!=='play'||dlg||trans||cine)return;
  if(daTrial){DA.t+=dt;if(daTrial.boss&&!daTrial.boss.dead){daEnergy(dt*1.5);const c={x:WORLD/2,y:WORLD/2},d=Math.hypot(P.x-c.x,P.y-c.y);if(d>580){P.x=c.x+(P.x-c.x)/d*580;P.y=c.y+(P.y-c.y)/d*580}}}
@@ -8741,7 +8741,7 @@ function daTick(dt){
 {const old=update;update=function(dt){old(dt);daTick(dt)}}
 {const old=damage;damage=function(e,amt,src,quiet){
  if(daEligible(e)&&e.daBreakUntil>time&&src===P)amt*=1.15;
- if(e.daTrial){if(src===P&&DA.ascUntil>time)amt*=2.5;const phase=e.masteryPhase||1,threshold=phase===1?.6:phase===2?.25:0;const floor=e.max*threshold;amt=Math.min(amt,e.max*.16,threshold?Math.max(0,e.hp-floor):Infinity);if(amt<=0)return}
+ if(e.daTrial){if(src===P&&DA.ascUntil>time)amt*=2;const phase=e.masteryPhase||1,threshold=phase===1?.6:phase===2?.25:0;const floor=e.max*threshold;amt=Math.min(amt,e.max*.16,threshold?Math.max(0,e.hp-floor):Infinity);if(amt<=0)return}
  return old.call(this,e,amt,src,quiet)
 }}
 /* Adaptive tactics are inserted only on mastery casts and use position history,
@@ -8900,7 +8900,7 @@ function dePlaceSeal(){deSeal=null;if(!deActive()||!DE_SEALS[land])return;const 
 {const old=damage;damage=function(e,amt,src,quiet){
  if(deActive()&&e?.boss&&!e.dead&&!e.daTrial){let bonus=0;const phase=masteryPhase(e),open=e.daBreakUntil>time;
  if(emDmgCtx){bonus+=.06*deLevel('tempest')+(phase===3?.10*deLevel('eclipse'):0)}
- else if(src===P){bonus+=.04*deLevel('storm');if(DA.ascUntil>time)bonus+=.25}
+ else if(src===P){bonus+=.04*deLevel('storm');if(DA.ascUntil>time)bonus+=.60}
  else if(src===O)bonus+=.06*deLevel('dawn');
  else if(src===G)bonus+=.06*deLevel('abyss')+(open?.10*deLevel('rift'):0);
  else if(src===D)bonus+=.06*deLevel('wrath')+(phase===3?.10*deLevel('execution'):0);
@@ -8927,7 +8927,7 @@ function deRenderAtlas(parent){
  for(const [id,r] of Object.entries(DE_RELICS)){const row=document.createElement('div');row.className='deNode';const label=document.createElement('div');label.textContent=r.name;const small=document.createElement('small');small.textContent=v.bosses[id]?r.desc:'Defeat '+r.boss+' to unlock';label.append(small);const btn=document.createElement('button');btn.className='go alt';btn.textContent=v.relic===id?'Equipped':'Equip';btn.disabled=!v.bosses[id]||!!bossList().length;btn.onclick=()=>{if(deEquip(v.relic===id?null:id))refresh()};row.append(label,btn);box.append(row)}
  const log=document.createElement('details');log.className='deTree';log.open=true;const heading=document.createElement('summary');heading.textContent='Realm seals';log.append(heading);
  for(const [id,spec] of Object.entries(DE_SEALS)){const e=document.createElement('div');e.className='deNode';const l=document.createElement('div');l.textContent=(LANDS[id]?.n||id)+' · '+(v.secrets[id]?spec.name:'Undiscovered');const sub=document.createElement('small');sub.textContent=v.secrets[id]?spec.lore:id===land&&deSeal?'Follow the '+(deSeal.x>P.x?'east':'west')+' / '+(deSeal.y>P.y?'south':'north')+' direction from here; look for a glowing diamond.':'Seek the hidden glowing seal in this realm.';l.append(sub);e.append(l);log.append(e)}box.append(log);
- const limit=document.createElement('small');limit.textContent=daCanAscend()?'Divine Limit Break unlocked: spend 60 divine energy during a legendary encounter for +25% personal boss damage for 10s.':'Remember three distinct legends to unlock Divine Limit Break.';box.append(limit);
+ const limit=document.createElement('small');limit.textContent=daCanAscend()?'Divine Limit Break unlocked: spend 60 divine energy during a legendary encounter for +60% personal boss damage for 10s, and Divine Guard recharges in 2 s instead of 3.5 s.':'Remember three distinct legends to unlock Divine Limit Break.';box.append(limit);
  parent.prepend(box);
 }
 {const old=buildAtlas;buildAtlas=function(){old();if(deActive())deRenderAtlas($('atlasRows'))}}
@@ -9007,7 +9007,7 @@ const DAT_LINES={
   ['Kiro','Kyu... (And if I lose?)','#5fe6ff'],
   ['A Voice','Then run, little spark. Losing a clash is no shame. Standing in the red after it is.',DAT_V]],
  ascend:[['A Voice','Three great foes now live in your memory. Their strength is yours to borrow.',DAT_V],
-  ['A Voice','When your energy reaches sixty, press Ascend. For ten breaths you will strike far harder.',DAT_V],
+  ['A Voice','When your energy reaches sixty, press Ascend. For ten breaths you will strike far harder, and your guard will return to you faster.',DAT_V],
   ['Kiro','Kyu! (Save energy, then ascend!)','#5fe6ff']],
  atlas:[['A Voice','You have earned mastery, little spark. Each great foe you defeat gives you two points.',DAT_V],
   ['A Voice','Open the Atlas to spend them on your friends, to wear the relics you have won, and to see where hidden seals still sleep.',DAT_V],
@@ -9020,6 +9020,21 @@ function datTeach(k){if(datSeen(k)||dlg||state!=='play'||trans||cine)return fals
  if(DA.energy>=35&&warn.some(t=>t.daClash&&t.t<=.55&&daOverlap(t))&&datTeach('clash'))return;
  if(daCanAscend()&&!daTrial&&datTeach('ascend'))return}catch(e){}}}
 {const old=bossDown;bossDown=function(e){const r=old.apply(this,arguments);try{if(e&&MASTERY_BOSSES[e.boss]&&deActive()&&!datSeen('atlas'))setTimeout(()=>{if(!datTeach('atlas')){const iv=setInterval(()=>{if(datSeen('atlas')||datTeach('atlas'))clearInterval(iv)},2000)}},1200)}catch(err){}return r}}
+
+/* KAGAMI_HINTS_V1: three quiet hints before NG+5.
+   NG+1: once per run, a stray red line after the first boss falls.
+   NG+2: the name box flickers to 鏡 during "I'm talking to you".
+   NG+3-4: bosses beaten as Ultimate Kiro whisper "...not yet..."; NG+4 intro asks to keep him Ultimate. */
+{const _bd=bossDown;bossDown=function(e){const r=_bd.apply(this,arguments);
+ try{const id=e&&e.boss;if(id&&slot==='P'&&!kgSolved()&&!String(id).startsWith('field_')){
+  if(ng===1&&!F.kgH1){F.kgH1=1;save();setTimeout(()=>dialog([kgLine("—sorry. Wrong page. Forget that.")]),700)}
+  if((ng===3||ng===4)&&kFinalOn()){texts.push({x:e.x,y:e.y-(e.r||60)-30,v:'...not yet... not yet...',t:2.6,c:KG_RED});}}}catch(err){}
+ return r}}
+{const _sd=showDlg;showDlg=function(){const r=_sd.apply(this,arguments);
+ try{const ln=dlg&&dlg.lines[dlg.i];if(ng===2&&slot==='P'&&!kgSolved()&&ln&&ln[0]===WITNESS&&/I'm talking to you/.test(ln[1])){const d0=dlg,i0=dlg.i,el=$('dSpk');
+  setTimeout(()=>{if(dlg===d0&&dlg.i===i0){el.textContent='鏡';el.style.color=KG_RED;setTimeout(()=>{el.textContent=WITNESS;el.style.color=''},260)}},900)}}catch(e){}
+ return r}}
+{const _ni=narratorIntro;narratorIntro=function(n){const l=_ni(n);if(n===4&&!kgSolved())l.splice(l.length-1,0,kgLine("Next time, keep him whole. Ultimate. Every time. I'll be ready."));return l}}
 }
 </script>
 </body>
