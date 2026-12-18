@@ -9,7 +9,7 @@ Independent source snapshot of the published Kiro 2 experimental edition.
 
 ## Free hosting on GitHub Pages
 
-`docs/` is a copy of `dist/` so GitHub Pages can serve it. One-time setup: repo Settings → Pages → Build and deployment → Deploy from a branch → `main`, folder `/docs` → Save. The game then lives at https://kirohamtaro.github.io/kiro-2-divine-ascension/ and can be added to a phone's home screen. When `dist/` changes, copy it to `docs/` again and bump VERSION in `service-worker.js` so phones fetch the update.
+`docs/` is a copy of `dist/` so GitHub Pages can serve it. One-time setup: repo Settings → Pages → Build and deployment → Deploy from a branch → `main`, folder `/docs` → Save. Pages is currently set to the root folder, so the installable game lives at https://kirohamtaro.github.io/kiro-2-divine-ascension/docs/ (if the folder is switched to `/docs`, it moves to https://kirohamtaro.github.io/kiro-2-divine-ascension/). It can be added to a phone's home screen. When `dist/` changes, copy it to `docs/` again and bump VERSION in `service-worker.js` so phones fetch the update.
 
 ## Run locally
 
