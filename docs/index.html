@@ -45,7 +45,8 @@ body.nohero #u4O,body.nohero #u4G,body.nohero #u4D,body.nohero #u5O,body.nohero 
 .daActions button:disabled{opacity:.55}.daActions button.perfect{background:#eac36d;color:#191323;box-shadow:0 0 12px #ffe099}
 body.indlg #daCombat,body.cine #daCombat,body.atlas-open #daCombat{display:none}
 @media(max-height:520px){#daCombat{bottom:calc(env(safe-area-inset-bottom) + 150px);max-width:150px}.daActions button{font-size:12px;padding:4px 6px}}
-</style></head>
+</style><script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));</script>
+</head>
 <body>
 <canvas id="c"></canvas>
 
