@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (QA)
+- The Storm Cloud and Nimbus now show the cloud portrait in dialogue and the story archive.
+
 ## 20 Dec 2026 (Echo trials)
 - NG+1, NG+3 and other odd New Game+ runs skip the heroes' Echo dialogues and fights at the Origin (they belong to the original journey); each hero keeps the two Echo orbs.
 

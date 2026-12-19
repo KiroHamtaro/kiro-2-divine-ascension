@@ -9,7 +9,8 @@ Never change canon, names, approved art or numbers without the owner.
 - [x] QA tooling: tier 3 (tall.py / tsoak.py) counts the blocked fonts.googleapis.com request (`net::ERR_TUNNEL_CONNECTION_FAILED`) as a game error in network-restricted sandboxes, so it always reports FAIL there; ignore that one resource error. Also `run_all.sh` uses fixed /tmp files, so never run the two games' checks in parallel.
   Done 2026-12-19: tall.py and tsoak.py now skip only a tunnel-failed console error whose URL is Google Fonts; all other errors still count. Tier 3 passes in the sandbox (11 scenarios + long session). Parallel-run note still applies.
 - [ ] Bot playtests for difficulty: build `qa/balance.py` that fights each main boss with a fixed build and records time-to-win and damage taken; save results to `qa/balance.json` and report outliers. (Measuring only; no number changes.)
-- [ ] Give "Nimbus" and "The Storm Cloud" dialogue a portrait (reuse the existing cloud art), flagged by `qa/lint.py`.
+- [x] Give "Nimbus" and "The Storm Cloud" dialogue a portrait (reuse the existing cloud art), flagged by `qa/lint.py`.
+  Done 2026-12-20: both names map to the cloud portrait in all copies (lint now 5 warnings, colour variants only).
 - [ ] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
 - [ ] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
 - [ ] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
