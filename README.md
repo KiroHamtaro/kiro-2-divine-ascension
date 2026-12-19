@@ -2,7 +2,8 @@
 
 Independent source snapshot of the published Kiro 2 experimental edition.
 
-- Play: https://kiro-divine-ascension-preview.ng-hong-wei-9741.chatgpt.site
+- **Play and install (latest version):** https://kirohamtaro.github.io/kiro-2-divine-ascension/docs/ (works offline after the first load). iPhone: open in Safari → Share → Add to Home Screen. Android: open in Chrome → ⋮ → Install app.
+- Older preview (not updated from this repo): https://kiro-divine-ascension-preview.ng-hong-wei-9741.chatgpt.site
 - Published source revision: `a7ebf436e837637adefde7297672a3c5d7f43cbe`
 - The original Kiro 1 repositories and website are separate. Do not replace them with this edition.
 - This repository is a source backup, not the live hosting project. Site-specific hosting metadata is deliberately omitted. Browser game saves are not included.
