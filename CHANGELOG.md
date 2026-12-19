@@ -1,5 +1,9 @@
 # Changelog
 
+## 20 Dec 2026
+- Fixed: on-screen buttons could stay hidden after opening the World Atlas or pause menu on a phone, because their close buttons were far down a long list. Both now have an always-visible ✕, a pinned Resume / Return button, and a safety check that brings the buttons back if any screen is left stuck.
+- Transformed Vaelzareth holds his scythe at his left, taller than him, so it no longer covers his face or horns in dialogue.
+
 ## 19 Dec 2026
 - New opening for ? ? ?: the squirrel wants "to be more than small... to matter". The Father and Nyxara answer it in the endings.
 - NG+5 secret: Kagami Ren, the hidden illustrator, with hints from NG+1, horror sound cues and an "accidental recording".
