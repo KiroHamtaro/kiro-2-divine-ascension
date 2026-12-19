@@ -1,6 +1,7 @@
 # Changelog
 
 ## 20 Dec 2026
+- The second echoes of Aurelith, Vaelzareth and Dravoryn now show their Fruited forms in dialogue (they used to look like sprouts) and speak as "…, Fruited".
 - Fixed: on-screen buttons could stay hidden after opening the World Atlas or pause menu on a phone, because their close buttons were far down a long list. Both now have an always-visible ✕, a pinned Resume / Return button, and a safety check that brings the buttons back if any screen is left stuck.
 - Transformed Vaelzareth holds his scythe at his left, taller than him, so it no longer covers his face or horns in dialogue.
 
