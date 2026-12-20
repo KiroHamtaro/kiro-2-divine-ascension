@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (QA: speaker colour)
+- The Shadow's name in his Heart Trial line now uses his usual purple (it was a slightly different shade), same fix as Storm Fields.
+
 ## 20 Dec 2026 (baby cloud balance)
 - Elder Nimbus's baby clouds now deal 20% damage each (was 50%), and their slow (2.5 s) and freeze (1 s) last half as long. Measured: about 10-20% more damage than the old Elder Nimbus.
 
