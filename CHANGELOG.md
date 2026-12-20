@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (QA: menus on phones)
+- Checked that the start menu, settings, pause, World Atlas, game over and New Game+ screens fit a phone in landscape (844×390) and portrait (390×844): every button is on screen or reachable by scrolling. All fit; no game changes. New check `qa/fit.py` (tier 2) keeps it that way.
+
 ## 20 Dec 2026 (QA)
 - The Storm Cloud and Nimbus now show the cloud portrait in dialogue and the story archive.
 

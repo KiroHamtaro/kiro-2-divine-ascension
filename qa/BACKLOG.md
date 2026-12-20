@@ -12,7 +12,8 @@ Never change canon, names, approved art or numbers without the owner.
 - [x] Give "Nimbus" and "The Storm Cloud" dialogue a portrait (reuse the existing cloud art), flagged by `qa/lint.py`.
   Done 2026-12-20: both names map to the cloud portrait in all copies (lint now 5 warnings, colour variants only).
 - [ ] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
-- [ ] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
+- [x] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
+  Done 2026-12-20: new `qa/fit.py` (tier 2) opens start menu, settings, pause, World Atlas, game over and New Game+ at 844×390 and 390×844 and fails if a button is off screen sideways, unreachable vertically without a scroll, or a panel top is cut off. All 12 pass in both games (there is no separate sanctuary overlay). Verified it flags a pause panel pushed off screen.
 - [ ] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
 - [ ] Touch targets: every on-screen button at least 44×44 px on a 390-wide screen.
 
