@@ -1,5 +1,9 @@
 # Changelog
 
+## 21 Dec 2026 (Nyxara button readability)
+- Crowned Nyxara's button while Tempest is out: the move name sits on top in small text, the Tempest countdown is big and bold (19 px), with a small "Tempest" label, all in white on the dark cooldown sweep.
+- How to Play now says Ascended Forms unlock after New Game+ 1, and that Nyxara stays in even runs once unlocked.
+
 ## 21 Dec 2026 (QA: boss playtest bot)
 - New measuring tool `qa/balance.py`: a bot fights each main boss with a fixed build and records time-to-win and damage taken in `qa/balance.json`. All eight bosses are beaten and none is too slow. No game numbers changed.
 
