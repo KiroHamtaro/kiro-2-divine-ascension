@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (QA: boss playtest bot)
+- New measuring tool `qa/balance.py`: a bot fights each main boss with a fixed build and records time-to-win and damage taken in `qa/balance.json`. All eight bosses are beaten and none is too slow. No game numbers changed.
+
 ## 21 Dec 2026 (Tempest button)
 - Crowned Nyxara's button: once Abyssal Tempest is summoned, it stays on the field and the button shows its cooldown sweep like Seven Sins ("Tempest 20s"). While it is out or cooling down, tapping the same button uses the Dusk Regent rotation (Feather Eclipse, Blindsight Veil, Last King's Roar).
 

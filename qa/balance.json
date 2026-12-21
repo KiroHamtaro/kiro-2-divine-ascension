@@ -1,0 +1,222 @@
+{
+ "angel": {
+  "hp0": 1170000,
+  "zr": 611,
+  "win": true,
+  "t": 30,
+  "dmgHP": 0.56,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "angel",
+    99.7,
+    0,
+    470,
+    10,
+    308
+   ]
+  ],
+  "left": 0,
+  "target": 60,
+  "errors": [],
+  "flag": ""
+ },
+ "slimeking": {
+  "hp0": 2226000,
+  "zr": 666,
+  "win": true,
+  "t": 34.8,
+  "dmgHP": 0.25,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "slimeking",
+    99.7,
+    0,
+    555,
+    8,
+    515
+   ],
+   [
+    30,
+    "slimeking",
+    18.5,
+    0,
+    205,
+    8,
+    524
+   ]
+  ],
+  "left": 0,
+  "target": 75,
+  "errors": [],
+  "flag": ""
+ },
+ "demon": {
+  "hp0": 8283000,
+  "zr": 666,
+  "win": true,
+  "t": 10,
+  "dmgHP": 0,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "demon",
+    99.8,
+    0,
+    260,
+    8,
+    1200
+   ]
+  ],
+  "left": 0,
+  "target": 90,
+  "errors": [],
+  "flag": "FAST"
+ },
+ "god": {
+  "hp0": 18060000,
+  "zr": 666,
+  "win": true,
+  "t": 9.5,
+  "dmgHP": 0.27,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "god",
+    99.5,
+    0,
+    258,
+    8,
+    3001
+   ]
+  ],
+  "left": 0,
+  "target": 120,
+  "errors": [],
+  "flag": "FAST"
+ },
+ "echoO": {
+  "hp0": 90207000,
+  "zr": 666,
+  "win": true,
+  "t": 3.2,
+  "dmgHP": 0,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "echoO",
+    97,
+    0,
+    260,
+    8,
+    20001
+   ]
+  ],
+  "left": 0,
+  "target": 90,
+  "errors": [],
+  "flag": "FAST"
+ },
+ "echoD3": {
+  "hp0": 90657000,
+  "zr": 666,
+  "win": true,
+  "t": 4.1,
+  "dmgHP": 0.23,
+  "deaths": 0,
+  "trace": [
+   [
+    0,
+    "echoD3",
+    97.7,
+    0,
+    260,
+    8,
+    20001
+   ]
+  ],
+  "left": 0,
+  "target": 90,
+  "errors": [],
+  "flag": "FAST"
+ },
+ "father": {
+  "hp0": 67531800,
+  "zr": 666,
+  "win": true,
+  "t": 39.7,
+  "dmgHP": 1.09,
+  "deaths": 1,
+  "trace": [
+   [
+    0,
+    "father",
+    99.6,
+    0,
+    260,
+    8,
+    90001
+   ],
+   [
+    30,
+    "father",
+    0,
+    0,
+    207,
+    8,
+    128851
+   ]
+  ],
+  "left": 0,
+  "target": 150,
+  "errors": [],
+  "flag": "FAST DEATHS"
+ },
+ "shadow": {
+  "hp0": 8400780000,
+  "zr": 666,
+  "win": true,
+  "t": 72.5,
+  "dmgHP": 1.34,
+  "deaths": 1,
+  "trace": [
+   [
+    0,
+    "shadow",
+    99.8,
+    0,
+    489,
+    0,
+    700000
+   ],
+   [
+    30,
+    "shadow",
+    10.5,
+    0,
+    239,
+    0,
+    700000
+   ],
+   [
+    60,
+    "shadow",
+    0.1,
+    1,
+    212,
+    0,
+    700000
+   ]
+  ],
+  "left": 0,
+  "target": 180,
+  "errors": [],
+  "flag": " DEATHS"
+ }
+}
