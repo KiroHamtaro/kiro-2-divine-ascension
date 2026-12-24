@@ -1,5 +1,10 @@
 # Changelog
 
+## 25 Dec 2026 (final blow moment, ready counter, new mastery bonuses)
+- Final blow: half a second of slow motion, a gold "FINAL BLOW!" word over the boss, and a short line from Kiro.
+- A pulsing "N bosses ready" counter above the Auto button while bosses wait for the final blow.
+- Mastery nodes and relics that used Divine Guard, Clash or Limit Break now reward final blows: Divine Sentinel heals Kiro 4% per rank; Phoenix Grace heals the party 3% per rank with Aurelith; Riftbreaker and the Halo of Dawn boost damage for 6 seconds after a final blow; Elder Mist cuts cooldowns 3% per rank and Cloud Sanctuary heals 2% per rank with Nimbus; the Origin Prism sends a shockwave (other bosses lose 5% of max health); the Eclipsed Crown gives +8% personal boss damage for 6 seconds.
+
 ## 25 Dec 2026 (final blow replaces Divine Guard)
 - Removed Divine Guard, Divine Clash and Ascension / Limit Break, and their buttons.
 - Every boss now stops at its last sliver of health and glows with a gold "TAP to finish!" ring. Tap the boss (F on keyboard) to deal the final blow; heroes and auto attacks cannot finish it. If it heals above 5%, wear it down again.

@@ -25,3 +25,5 @@ Expand the sanctuary as an actual explorable world hub; integrate curated relic 
 - Divine Guard, Divine Clash and Ascension / Limit Break are removed from campaign and trials; their buttons are hidden.
 - Every boss stops at its last sliver of health (0.2% of max) and glows with a gold TAP ring. The player must tap it (F on keyboard) to deal the final blow; heroes and auto attacks cannot finish it. If the boss heals above 5%, the prompt clears until it is worn down again.
 - The first time, the narrator and Aurelith teach the rule. Every 30 seconds of play without the final blow, a hero reminds Kiro more urgently (Vaelzareth, then Dravoryn, then Aurelith and Vaelzareth together).
+
+- Build k2-v68: final blow plays 0.5 s of slow motion (game time x0.3), a FINAL BLOW! word and a Kiro line. A "N bosses ready" counter sits above Auto. For 6 s after a final blow every other boss counts as opened (Riftbreaker, Halo of Dawn). Mastery and relic texts were rewritten for final blows.
