@@ -1,5 +1,12 @@
 # Changelog
 
+## 25 Dec 2026 (final blow replaces Divine Guard)
+- Removed Divine Guard, Divine Clash and Ascension / Limit Break, and their buttons.
+- Every boss now stops at its last sliver of health and glows with a gold "TAP to finish!" ring. Tap the boss (F on keyboard) to deal the final blow; heroes and auto attacks cannot finish it. If it heals above 5%, wear it down again.
+- The first time, the narrator and Aurelith teach the rule. If 30 seconds pass without the final blow, the heroes remind Kiro, more urgently each time.
+- The Masked Host counter only shows once the Unified World is unlocked.
+- Tests updated: story and trial tests now deal the final blow; new tests for the sliver, the removal and the reminders.
+
 ## 25 Dec 2026 (Act IV travel button stays put)
 - The "Begin Act IX", "Visit the Unified World" and "Return to ..." button no longer jumps around. It flashes in the middle when it appears, then settles in the bottom-left corner, away from the text.
 

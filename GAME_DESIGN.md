@@ -19,3 +19,9 @@ Expand the sanctuary as an actual explorable world hub; integrate curated relic 
 - Campaign Divine Limit Break unlocks after remembering three distinct bosses: optional 60 energy, 10 seconds, +60% personal boss damage (rebalanced from +25%), and Divine Guard recharges in 2 s instead of 3.5 s while active. Triad trial Ascension remains separate, with its previously specified strong bonus.
 - Three-stage Divine Circuit with fixed practice builds, partial recovery, energy carryover, distinct realm floor visuals and threshold-specific environment attacks. A complete circuit alone records victory; enhanced variants require a normal victory. Trials remain isolated from campaign saves.
 - Still to develop and playtest: physically explorable sanctuary, broader story-based world evolution, new region enemy sets, more boss-specific story events, full music and narrative polish, progression balance and mobile full playthrough. Do not treat this slice as the final complete RPG.
+
+
+## Final blow (Build k2-v67)
+- Divine Guard, Divine Clash and Ascension / Limit Break are removed from campaign and trials; their buttons are hidden.
+- Every boss stops at its last sliver of health (0.2% of max) and glows with a gold TAP ring. The player must tap it (F on keyboard) to deal the final blow; heroes and auto attacks cannot finish it. If the boss heals above 5%, the prompt clears until it is worn down again.
+- The first time, the narrator and Aurelith teach the rule. Every 30 seconds of play without the final blow, a hero reminds Kiro more urgently (Vaelzareth, then Dravoryn, then Aurelith and Vaelzareth together).
