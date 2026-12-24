@@ -1,5 +1,15 @@
 # Changelog
 
+## 25 Dec 2026 (Nyxara and Nimbus final-blow lines, golden blow, stuck enemies fixed)
+- Nyxara and Elder Nimbus add a third line after the final blow on the 20 biggest story bosses (Hatchling Nyxara has her own cuter lines).
+- The final-blow lines now appear in one card with the boss's portrait, instead of separate messages.
+- Golden final blow (1 in 20): a golden card, a special Kyu line and +100 kills for every party member.
+- A rising sound sting plays when a boss reaches its last sliver.
+- Atlas: a Boss lines gallery under Final blows, with every line of each boss you have finished.
+- New test: Celebration Garden enemies still fall at infinite stats.
+- Fixed: enemies hit by the Messiah Soul (and other attacks) at infinite stats could get stuck at broken health, frozen and unable to die. They now fall.
+- Atlas mastery: the hero boxes stay open and the list keeps its place after you press +1.
+
 ## 25 Dec 2026 (boss final-blow lines, garden enemies fixed)
 - Celebration Garden fix: with infinite (∞) stats, the garden's enemies got infinite health, and infinite damage against infinite health gave "not a number", so they never fell (only the Fusion All seal kept showing). They now have a finite health and fall normally, and any enemy whose health becomes "not a number" falls.
 - Every boss now has its own two-beat final-blow line: Kiro's Kyu line, then a hero's reply (only heroes you have recruited speak). Echoes and final-trial versions of the heroes get gentle, loving lines.
