@@ -1,5 +1,14 @@
 # Changelog
 
+## 25 Dec 2026 (boss final-blow lines, garden enemies fixed)
+- Celebration Garden fix: with infinite (∞) stats, the garden's enemies got infinite health, and infinite damage against infinite health gave "not a number", so they never fell (only the Fusion All seal kept showing). They now have a finite health and fall normally, and any enemy whose health becomes "not a number" falls.
+- Every boss now has its own two-beat final-blow line: Kiro's Kyu line, then a hero's reply (only heroes you have recruited speak). Echoes and final-trial versions of the heroes get gentle, loving lines.
+- In Party mode, one other hero cheers in their own voice after each final blow.
+- A gold trail flashes from Kiro to the boss on the final blow.
+- New setting: Final blow slow motion On or Off.
+- Atlas: a Final blows card with your total and how many different bosses you have finished.
+- Kiro's bracketed meaning is never cut by the Short messages setting.
+
 ## 25 Dec 2026 (final blow moment, ready counter, new mastery bonuses)
 - Final blow: half a second of slow motion, a gold "FINAL BLOW!" word over the boss, and a short line from Kiro.
 - A pulsing "N bosses ready" counter above the Auto button while bosses wait for the final blow.
