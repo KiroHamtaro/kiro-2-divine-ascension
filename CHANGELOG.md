@@ -1,5 +1,9 @@
 # Changelog
 
+## k2-v86 (2026-12-26)
+- Fivefold Judgement map phase opens with a screen shake and white flash, and leaves rainbow scorch marks that fade over 2 s; old vertical white zaps removed.
+- Omni Slash: 5th strike splits into twice as many lines, crackle sound on every strike, enemies flash the colour of the line that hit them.
+
 ## k2-v85 (2026-12-26)
 - Fivefold Judgement: realistic rainbow lightning, field crackles, map phase now thick see-through bolts radiating diagonally from Kiro.
 - Omni Slash: a horizontal beam from Ultimate Kiro's sword tip that splits into rainbow diagonals across the map in front.
