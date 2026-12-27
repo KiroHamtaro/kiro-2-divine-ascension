@@ -1,5 +1,8 @@
 # Changelog
 
+## k2-v110 (2026-12-27)
+- Fix: Nyxara's burns now keep ticking while Kiro is in Fusion All. Before, they were applied but never did damage during the fusion.
+
 ## k2-v109 (2026-12-27)
 - Fivefold Body (x4 stats) now applies to Fusion All alone. Nyxara's hits and burns stay at her normal strength while Kiro is fused.
 
