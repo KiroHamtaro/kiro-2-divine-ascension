@@ -1,5 +1,8 @@
 # Changelog
 
+## k2-v153 (2027-01-01)
+- The Final Unbound's sword aura is now a thick blade slash: a solid crescent blade, thick in the middle with razor tips, filled with glowing amethyst light so it reads on dark ground. It has rippling flame strands, flame tongues off the back, a white-hot edge, a violet bloom and three fading afterimages.
+
 ## k2-v152 (2027-01-01)
 - Split Attack sounds: the slash is a held breath of silence and then one deep tearing crack. The chains are ghostly echoing clinks that end in one heavy lock. The fear is a low eerie whisper as the eye opens, fading as they run. All are about as loud as his other skills.
 
