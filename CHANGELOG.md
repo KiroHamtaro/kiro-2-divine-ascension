@@ -1,5 +1,10 @@
 # Changelog
 
+## k2-v154 (2027-01-01)
+- Twice as many enemies come at Kiro while he is Ultimate Kiro, the Unbound Storm or the Final Unbound, so his strongest forms have more to cut through.
+- The Final Unbound's sword aura comes every 7 s (was 8) and drags enemies in its way toward its path.
+- Black Field EX explosions catch enemies nearby, who explode in turn, so they chain.
+
 ## k2-v153 (2027-01-01)
 - The Final Unbound's sword aura is now a thick blade slash: a solid crescent blade, thick in the middle with razor tips, filled with glowing amethyst light so it reads on dark ground. It has rippling flame strands, flame tongues off the back, a white-hot edge, a violet bloom and three fading afterimages.
 
